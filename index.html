@@ -1,0 +1,307 @@
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#7F77DD">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); }
+.app { max-width: 380px; margin: 0 auto; padding: 0 0 2rem; }
+.header { background: var(--color-background-secondary); border-bottom: 0.5px solid var(--color-border-tertiary); padding: 1rem 1.25rem 0.875rem; margin-bottom: 1rem; }
+.header h1 { font-size: 17px; font-weight: 500; color: var(--color-text-primary); }
+.header p { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+.section { margin: 0 0.75rem 0.75rem; }
+.section-title { font-size: 11px; font-weight: 500; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.5rem; padding: 0 0.25rem; }
+.card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); overflow: hidden; }
+.field { display: flex; align-items: center; padding: 10px 14px; border-bottom: 0.5px solid var(--color-border-tertiary); gap: 10px; }
+.field:last-child { border-bottom: none; }
+.field-info { flex: 1; }
+.field-label { font-size: 14px; color: var(--color-text-primary); }
+.field-meta { font-size: 11px; color: var(--color-text-secondary); margin-top: 1px; }
+.field-input-wrap { display: flex; align-items: center; gap: 6px; }
+.field input[type=number] { width: 68px; text-align: center; padding: 5px 8px; font-size: 14px; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); background: var(--color-background-secondary); color: var(--color-text-primary); outline: none; }
+.field input[type=number]:focus { border-color: #7F77DD; box-shadow: 0 0 0 2px rgba(127,119,221,0.15); }
+.field-max { font-size: 11px; color: var(--color-text-tertiary); }
+.field-score { font-size: 13px; font-weight: 500; color: #534AB7; min-width: 36px; text-align: right; }
+.cpg-toggle { display: flex; margin: 0 0.75rem 0.75rem; gap: 8px; }
+.toggle-btn { flex: 1; padding: 8px; font-size: 13px; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); background: var(--color-background-secondary); color: var(--color-text-secondary); cursor: pointer; transition: all 0.15s; }
+.toggle-btn.active { background: #EEEDFE; border-color: #AFA9EC; color: #3C3489; font-weight: 500; }
+.result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0.75rem 0.75rem; }
+.result-card { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 12px 14px; }
+.result-card.accent { background: #EEEDFE; }
+.result-card.accent2 { background: #E1F5EE; }
+.result-card.accent3 { background: #FAECE7; }
+.result-label { font-size: 11px; color: var(--color-text-secondary); margin-bottom: 4px; }
+.result-card.accent .result-label { color: #534AB7; }
+.result-card.accent2 .result-label { color: #0F6E56; }
+.result-card.accent3 .result-label { color: #993C1D; }
+.result-value { font-size: 22px; font-weight: 500; color: var(--color-text-primary); }
+.result-card.accent .result-value { color: #3C3489; }
+.result-card.accent2 .result-value { color: #085041; }
+.result-card.accent3 .result-value { color: #712B13; }
+.result-sub { font-size: 11px; color: var(--color-text-tertiary); margin-top: 2px; }
+.divider { height: 0.5px; background: var(--color-border-tertiary); margin: 0 0.75rem 0.75rem; }
+.status-bar { margin: 0 0.75rem 0.75rem; background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 10px 14px; display: flex; align-items: center; gap: 8px; }
+.status-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.status-text { font-size: 13px; color: var(--color-text-secondary); }
+.progress-bar { margin: 0 0.75rem 0.75rem; }
+.progress-label { display: flex; justify-content: space-between; font-size: 11px; color: var(--color-text-secondary); margin-bottom: 5px; }
+.progress-track { height: 6px; background: var(--color-background-secondary); border-radius: 3px; overflow: hidden; border: 0.5px solid var(--color-border-tertiary); }
+.progress-fill { height: 100%; border-radius: 3px; transition: width 0.3s ease; background: #7F77DD; }
+.note { margin: 0 0.75rem; font-size: 12px; color: var(--color-text-secondary); padding: 10px 14px; background: var(--color-background-secondary); border-radius: var(--border-radius-md); border-left: 2px solid #AFA9EC; }
+</style>
+
+<div class="app">
+  <div class="header">
+    <h1>Puan Hesaplama</h1>
+    <p>MCD, CPG ve MAT puan hesaplayıcı</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Sınav puanları</div>
+    <div class="card">
+      <div class="field">
+        <div class="field-info">
+          <div class="field-label">Reading / Listening</div>
+          <div class="field-meta">Ağırlık: 6 puan</div>
+        </div>
+        <div class="field-input-wrap">
+          <input type="number" id="rl" min="0" max="30" placeholder="0" oninput="calc()">
+          <span class="field-max">/ 30</span>
+        </div>
+        <div class="field-score" id="rl-s">—</div>
+      </div>
+      <div class="field">
+        <div class="field-info">
+          <div class="field-label">Language</div>
+          <div class="field-meta">Ağırlık: 7 puan</div>
+        </div>
+        <div class="field-input-wrap">
+          <input type="number" id="la" min="0" max="25" placeholder="0" oninput="calc()">
+          <span class="field-max">/ 25</span>
+        </div>
+        <div class="field-score" id="la-s">—</div>
+      </div>
+      <div class="field">
+        <div class="field-info">
+          <div class="field-label">Process Writing</div>
+          <div class="field-meta">Ağırlık: 3 puan</div>
+        </div>
+        <div class="field-input-wrap">
+          <input type="number" id="pw" min="0" max="9" placeholder="0" oninput="calc()">
+          <span class="field-max">/ 9</span>
+        </div>
+        <div class="field-score" id="pw-s">—</div>
+      </div>
+      <div class="field">
+        <div class="field-info">
+          <div class="field-label">Timed Writing</div>
+          <div class="field-meta">Ağırlık: 8 puan</div>
+        </div>
+        <div class="field-input-wrap">
+          <input type="number" id="tw" min="0" max="15" placeholder="0" oninput="calc()">
+          <span class="field-max">/ 15</span>
+        </div>
+        <div class="field-score" id="tw-s">—</div>
+      </div>
+      <div class="field">
+        <div class="field-info">
+          <div class="field-label">Speaking — Presentation</div>
+          <div class="field-meta">Ağırlık: 5 puan</div>
+        </div>
+        <div class="field-input-wrap">
+          <input type="number" id="sp" min="0" max="25" placeholder="0" oninput="calc()">
+          <span class="field-max">/ 25</span>
+        </div>
+        <div class="field-score" id="sp-s">—</div>
+      </div>
+      <div class="field">
+        <div class="field-info">
+          <div class="field-label">Speaking — Discussion</div>
+          <div class="field-meta">Ağırlık: 6 puan</div>
+        </div>
+        <div class="field-input-wrap">
+          <input type="number" id="sd" min="0" max="20" placeholder="0" oninput="calc()">
+          <span class="field-max">/ 20</span>
+        </div>
+        <div class="field-score" id="sd-s">—</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">CPG girişi</div>
+  </div>
+  <div class="cpg-toggle">
+    <button class="toggle-btn active" id="btn-manual" onclick="setCpgMode('manual')">Doğrudan gir</button>
+    <button class="toggle-btn" id="btn-5note" onclick="setCpgMode('5note')">5 not gir</button>
+  </div>
+
+  <div class="section" id="cpg-manual-sec">
+    <div class="card">
+      <div class="field">
+        <div class="field-info">
+          <div class="field-label">CPG puanı</div>
+          <div class="field-meta">Direkt değer</div>
+        </div>
+        <div class="field-input-wrap">
+          <input type="number" id="cpg-direct" min="0" max="35" placeholder="0" oninput="calc()">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="cpg-5note-sec" style="display:none">
+    <div class="card">
+      <div class="field">
+        <div class="field-info"><div class="field-label">CPG 1</div></div>
+        <input type="number" id="cpg1" min="0" max="100" placeholder="0" oninput="calc()">
+      </div>
+      <div class="field">
+        <div class="field-info"><div class="field-label">CPG 2</div></div>
+        <input type="number" id="cpg2" min="0" max="100" placeholder="0" oninput="calc()">
+      </div>
+      <div class="field">
+        <div class="field-info"><div class="field-label">CPG 3</div></div>
+        <input type="number" id="cpg3" min="0" max="100" placeholder="0" oninput="calc()">
+      </div>
+      <div class="field">
+        <div class="field-info"><div class="field-label">CPG 4</div></div>
+        <input type="number" id="cpg4" min="0" max="100" placeholder="0" oninput="calc()">
+      </div>
+      <div class="field">
+        <div class="field-info"><div class="field-label">CPG 5</div></div>
+        <input type="number" id="cpg5" min="0" max="100" placeholder="0" oninput="calc()">
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section">
+    <div class="section-title">MCD ilerlemesi</div>
+  </div>
+  <div class="progress-bar">
+    <div class="progress-label">
+      <span>MCD</span>
+      <span id="mcd-prog-label">0 / 35</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="mcd-bar" style="width:0%"></div>
+    </div>
+  </div>
+
+  <div class="result-grid">
+    <div class="result-card accent">
+      <div class="result-label">MCD</div>
+      <div class="result-value" id="res-mcd">—</div>
+      <div class="result-sub">maks. 35</div>
+    </div>
+    <div class="result-card">
+      <div class="result-label">CPG</div>
+      <div class="result-value" id="res-cpg">—</div>
+      <div class="result-sub">hesaplanan</div>
+    </div>
+    <div class="result-card accent2">
+      <div class="result-label">MAT için gerekli</div>
+      <div class="result-value" id="res-mat">—</div>
+      <div class="result-sub">hedef 65</div>
+    </div>
+    <div class="result-card accent3">
+      <div class="result-label">TRACE'siz geçmek</div>
+      <div class="result-value" id="res-trace">—</div>
+      <div class="result-sub">hedef 80</div>
+    </div>
+  </div>
+
+  <div class="status-bar" id="status-bar" style="display:none">
+    <div class="status-dot" id="status-dot"></div>
+    <div class="status-text" id="status-text"></div>
+  </div>
+
+  <div class="note">MAT = (65 − MCD − CPG) × 2 &nbsp;·&nbsp; TRACE'siz = (80 − MCD − CPG) × 2</div>
+</div>
+
+<script>
+let cpgMode = 'manual';
+
+function setCpgMode(mode) {
+  cpgMode = mode;
+  document.getElementById('cpg-manual-sec').style.display = mode === 'manual' ? '' : 'none';
+  document.getElementById('cpg-5note-sec').style.display = mode === '5note' ? '' : 'none';
+  document.getElementById('btn-manual').classList.toggle('active', mode === 'manual');
+  document.getElementById('btn-5note').classList.toggle('active', mode === '5note');
+  calc();
+}
+
+function v(id) {
+  const val = parseFloat(document.getElementById(id).value);
+  return isNaN(val) ? null : val;
+}
+
+function fmt(n, dec=2) {
+  if (n === null || isNaN(n)) return '—';
+  return n.toFixed(dec);
+}
+
+function calc() {
+  const rl = v('rl'), la = v('la'), pw = v('pw'), tw = v('tw'), sp = v('sp'), sd = v('sd');
+
+  const rlS = rl !== null ? rl * 6 / 30 : null;
+  const laS = la !== null ? la * 7 / 25 : null;
+  const pwS = pw !== null ? pw * 3 / 9 : null;
+  const twS = tw !== null ? tw * 8 / 15 : null;
+  const spS = sp !== null ? sp * 5 / 25 : null;
+  const sdS = sd !== null ? sd * 6 / 20 : null;
+
+  document.getElementById('rl-s').textContent = rlS !== null ? fmt(rlS) : '—';
+  document.getElementById('la-s').textContent = laS !== null ? fmt(laS) : '—';
+  document.getElementById('pw-s').textContent = pwS !== null ? fmt(pwS) : '—';
+  document.getElementById('tw-s').textContent = twS !== null ? fmt(twS) : '—';
+  document.getElementById('sp-s').textContent = spS !== null ? fmt(spS) : '—';
+  document.getElementById('sd-s').textContent = sdS !== null ? fmt(sdS) : '—';
+
+  const parts = [rlS, laS, pwS, twS, spS, sdS];
+  const allPresent = parts.every(x => x !== null);
+  const mcd = allPresent ? parts.reduce((a,b) => a+b, 0) : null;
+
+  const pct = mcd !== null ? Math.min(100, (mcd / 35) * 100) : 0;
+  document.getElementById('mcd-bar').style.width = pct + '%';
+  document.getElementById('mcd-prog-label').textContent = mcd !== null ? fmt(mcd) + ' / 35' : '— / 35';
+  document.getElementById('res-mcd').textContent = mcd !== null ? fmt(mcd) : '—';
+
+  let cpg = null;
+  if (cpgMode === 'manual') {
+    cpg = v('cpg-direct');
+  } else {
+    const c1=v('cpg1'), c2=v('cpg2'), c3=v('cpg3'), c4=v('cpg4'), c5=v('cpg5');
+    if ([c1,c2,c3,c4,c5].every(x=>x!==null)) {
+      cpg = (c1+c2+c3+c4+c5) / 2;
+    }
+  }
+  document.getElementById('res-cpg').textContent = cpg !== null ? fmt(cpg) : '—';
+
+  const sb = document.getElementById('status-bar');
+  if (mcd !== null && cpg !== null) {
+    const mat = (65 - mcd - cpg) * 2;
+    const trace = (80 - mcd - cpg) * 2;
+    document.getElementById('res-mat').textContent = fmt(mat);
+    document.getElementById('res-trace').textContent = fmt(trace);
+
+    sb.style.display = 'flex';
+    const dot = document.getElementById('status-dot');
+    const txt = document.getElementById('status-text');
+    if (mat <= 0) {
+      dot.style.background = '#1D9E75';
+      txt.textContent = 'MAT almadan bile 65 puanı geçiyorsunuz!';
+    } else if (mat > 100) {
+      dot.style.background = '#E24B4A';
+      txt.textContent = 'MAT\'dan 100 üzeri gerekiyor — durumu gözden geçirin.';
+    } else {
+      dot.style.background = '#EF9F27';
+      txt.textContent = 'MAT\'dan ' + fmt(mat) + ' almanız gerekiyor.';
+    }
+  } else {
+    document.getElementById('res-mat').textContent = '—';
+    document.getElementById('res-trace').textContent = '—';
+    sb.style.display = 'none';
+  }
+}
+</script>
