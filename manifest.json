@@ -1,7 +1,7 @@
 {
   "name": "Puan Hesaplama",
-  "short_name": "Puan",
-  "start_url": "./puan_hesaplama.html",
+  "short_name": "Hesap",
+  "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#F3F4F6",
   "theme_color": "#7F77DD",
